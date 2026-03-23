@@ -1,0 +1,21 @@
+{
+  "name": "expense-tracker-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor wrapper for Expense Tracker UI",
+  "scripts": {
+    "sync": "npx cap sync",
+    "copy": "npx cap copy",
+    "add:android": "npx cap add android",
+    "add:ios": "npx cap add ios",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.0",
+    "@capacitor/core": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.1"
+  }
+}

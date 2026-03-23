@@ -1,198 +1,361 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a8a">
     <title>Expense Tracker</title>
+    <link rel="manifest" href="manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=rm20260315b">
+    <link rel="stylesheet" href="style.css?v=rm20260323m11">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>(function(){var t=localStorage.getItem('theme')||'dark';if(t==='light')document.documentElement.classList.add('light-mode');else document.documentElement.classList.remove('light-mode');})();</script>
 </head>
 <body>
+
+<div class="top-navbar">
+    <div class="nav-left">
+        <input type="text" placeholder="Search expenses..." class="search-box" id="topSearchBox" onkeyup="searchFromNavbar()">
+    </div>
+
+    <div class="nav-right">
+        <span class="nav-notification" aria-label="Notifications">!</span>
+
+        <div class="profile">
+            <img src="https://i.pravatar.cc/40" class="profile-img" alt="Profile">
+            <span>Megha</span>
+        </div>
+
+        <button class="logout-btn" type="button">Logout</button>
+    </div>
+</div>
+
+<div id="notificationPanel" class="notification-panel"></div>
 
 <div class="dashboard">
 
 <div class="sidebar">
-<h2>💰 Expense</h2>
+<h2>Expense</h2>
 
 <ul>
-<li class="active">📊 Dashboard</li>
-<li>💸 Expenses</li>
-<li>📈 Analytics</li>
-<li>⚙ Settings</li>
+<li class="active"><a class="active" href="index.html">Dashboard</a></li>
+<li><a href="expenses.html">Expenses</a></li>
+<li><a href="analytics.html">Analytics</a></li>
+<li><a href="budgets.html">Budgets</a></li>
+<li><a href="goals.html">Goals</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="settings.html">Settings</a></li>
 </ul>
 
 </div>
 
 <div class="main">
-
-<div class="topbar header">
-
-<h1>Expense Dashboard</h1>
-
-<button id="themeToggle" type="button">
-🌙 Toggle Theme
-</button>
-
-<div class="expense-form header-controls">
-
-<input type="number" id="amount" placeholder="Amount (₹)" min="1" step="0.01">
-<select id="category">
-    <option value="">Select Category</option>
-    <option value="Food">🍔 Food</option>
-    <option value="Travel">✈️ Travel</option>
-    <option value="Shopping">🛍️ Shopping</option>
-    <option value="Bills">💡 Bills</option>
-    <option value="Entertainment">🎮 Entertainment</option>
-    <option value="Transportation">🚗 Transportation</option>
-    <option value="Healthcare">🏥 Healthcare</option>
-    <option value="Education">📚 Education</option>
-    <option value="Groceries">🛒 Groceries</option>
-    <option value="Utilities">⚡ Utilities</option>
-</select>
-<input type="date" id="date" value="2024-03-09">
-<input type="text" id="description" placeholder="Description">
-<button onclick="addExpense()">Add Expense</button>
-
-</div>
-
-</div>
-
-<div class="dashboard-cards">
-
-<div class="dashboard-card">
-<h3>💰 Total Expense</h3>
-<p id="totalExpense">₹0</p>
-</div>
-
-<div class="dashboard-card">
-<h3>📊 Transactions</h3>
-<p id="totalTransactions">0</p>
-</div>
-
-<div class="dashboard-card">
-<h3>🏆 Top Category</h3>
-<p id="topCategory">-</p>
-</div>
-
-<div class="dashboard-card">
-    <h3>🎯 Monthly Budget</h3>
-    <h2 id="budgetAmount">₹20000</h2>
-
-    <div class="progress-bar">
-        <div id="budgetProgress" class="progress-fill"></div>
+<!-- HEADER -->
+<header class="dashboard-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Your financial overview</p>
     </div>
+    <div class="header-actions">
+        <button onclick="openExpenseModal()" class="quick-add-btn">Quick Add</button>
+        <button id="themeToggle">Switch Theme</button>
+    </div>
+</header>
 
-    <p id="budgetText">₹0 spent</p>
+<!-- KPI CARDS SECTION -->
+<section class="dashboard-kpi-section">
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-icon">*</div>
+            <div class="kpi-info">
+                <div class="kpi-label">Total Expense</div>
+                <div class="kpi-value" id="totalExpense">Rs 0</div>
+                <div class="kpi-meta">All transactions</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">*</div>
+            <div class="kpi-info">
+                <div class="kpi-label">Total Income</div>
+                <div class="kpi-value" id="totalIncome">Rs 0</div>
+                <div class="kpi-meta">All sources</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">*</div>
+            <div class="kpi-info">
+                <div class="kpi-label">Net Savings</div>
+                <div class="kpi-value" id="totalSavings">Rs 0</div>
+                <div class="kpi-meta">Income minus expense</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">*</div>
+            <div class="kpi-info">
+                <div class="kpi-label">Health Score</div>
+                <div class="kpi-value" id="healthScore">0%</div>
+                <div class="kpi-meta">Financial health</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MONTH STATS & PREDICTED SPENDING -->
+<section class="dashboard-stats-section">
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-header">
+                <h3>This Month</h3>
+                <span class="stat-meta" id="monthLabel">--</span>
+            </div>
+            <div class="stat-metrics">
+                <div class="metric">
+                    <span class="metric-label">Spent</span>
+                    <span class="metric-value" id="monthSpent">Rs 0</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric">
+                    <span class="metric-label">Income</span>
+                    <span class="metric-value" id="monthIncome">Rs 0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <h3>Predicted Spending</h3>
+                <span class="stat-meta">Next 30 days</span>
+            </div>
+            <div class="predicted-info">
+                <div class="predicted-amount" id="predictedSpending">Rs 0</div>
+                <div class="predicted-note" id="predictionNote">--</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <h3>Budget Status</h3>
+                <span class="stat-meta" id="budgetCount">--</span>
+            </div>
+            <div class="budget-status">
+                <div class="status-item">
+                    <span class="status-label">On Track</span>
+                    <span class="status-value" id="budgetGood">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">At Risk</span>
+                    <span class="status-value at-risk" id="budgetWarning">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Over</span>
+                    <span class="status-value over" id="budgetOver">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHARTS SECTION -->
+<section class="dashboard-charts-section">
+    <h2 class="section-title">Spending Patterns</h2>
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>Daily Spending (Last 7 Days)</h3>
+            <div class="chart-frame">
+                <canvas id="dailyChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card category-card">
+            <div class="category-card-header">
+                <h3>Expense Categories</h3>
+                <span id="categoryTotal" class="category-total">Rs 0</span>
+            </div>
+            <div class="chart-frame category-chart-frame">
+                <canvas id="categoryChart"></canvas>
+            </div>
+            <ul id="categoryLegend" class="category-legend"></ul>
+        </div>
+    </div>
+</section>
+
+<!-- INSIGHTS & RECOMMENDATIONS -->
+<section class="dashboard-insights-section">
+    <div class="insights-container">
+        <div class="insights-card">
+            <div class="insights-header">
+                <h3>Smart Insights</h3>
+            </div>
+            <ul id="insightList" class="insights-list">
+                <li>Loading insights...</li>
+            </ul>
+        </div>
+
+        <div class="insights-card">
+            <div class="insights-header">
+                <h3>Quick Goals</h3>
+            </div>
+            <div id="quickGoals" class="quick-goals">
+                <div class="goal-placeholder">Loading goals...</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RECENT ACTIVITY -->
+<section class="dashboard-activity-section">
+    <h2 class="section-title">Recent Activity</h2>
+    <div class="activity-container">
+        <ul id="activityLog" class="activity-log">
+            <li class="loading">Loading activity...</li>
+        </ul>
+    </div>
+</section>
+
 </div>
 
 </div>
 
-<div class="analytics">
-
-<div class="chart-container">
-<h3>Monthly Expense Trends</h3>
-<canvas id="monthlyChart"></canvas>
 </div>
 
-<div class="chart-container">
-<h3>Expenses by Category</h3>
-<canvas id="categoryChart"></canvas>
-</div>
+<script src="theme.js?v=rm20260323m11"></script>
+<script src="auth.js?v=rm20260323m11"></script>
+<script src="script.js?v=rm20260323m11"></script>
+<button id="emergencyMenuBtn" type="button" style="position:fixed;left:148px;bottom:16px;z-index:2147483648;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,0.65);background:#0f172a;color:#ffff00;border-radius:999px;padding:10px 14px;font-weight:900;font-size:14px;letter-spacing:0.2px;box-shadow:0 10px 24px rgba(2,6,23,0.5);"> Menu</button>
+<script>
+(function () {
+    var btn = document.getElementById("emergencyMenuBtn");
+    if (!btn) { return; }
+    btn.addEventListener("click", function () {
+        document.documentElement.classList.add("mobile-preview");
+        document.body.classList.add("mobile-preview");
+        document.documentElement.dataset.viewportMode = "mobile";
+        document.body.dataset.viewportMode = "mobile";
+        document.body.classList.add("show-mobile-sidebar");
+        localStorage.setItem("viewportMode", "mobile");
+    });
+})();
+</script>
+<script type="module">
+if ("serviceWorker" in navigator) {
+    const isLocalDev = ["localhost", "127.0.0.1"].includes(globalThis.location.hostname);
 
-<div class="chart-container">
-<h3>Category Summary</h3>
-<div class="category-summary-container" id="categorySummary"></div>
-</div>
+    if (isLocalDev) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
 
-<div class="table-box">
+        if ("caches" in globalThis) {
+            const keys = await caches.keys();
+            await Promise.all(keys.filter((key) => key.startsWith("expense-tracker-cache-")).map((key) => caches.delete(key)));
+        }
+    } else {
+        const registration = await navigator.serviceWorker.register("service-worker.js?v=rm20260323m11");
+        await registration.update();
 
-<div class="table-controls">
-<div class="filter-group">
-<div class="filter-container">
-<label for="filterSelect">Filter:</label>
-<select id="filterSelect" onchange="applyFilter()">
-    <option value="all">All</option>
-    <option value="today">Today</option>
-    <option value="month">This Month</option>
-    <option value="year">This Year</option>
-</select>
-</div>
-
-<select id="categoryFilter" onchange="filterByCategory()">
-    <option value="">All Categories</option>
-    <option value="Food">🍔 Food</option>
-    <option value="Travel">✈️ Travel</option>
-    <option value="Shopping">🛍️ Shopping</option>
-    <option value="Bills">💡 Bills</option>
-    <option value="Entertainment">🎮 Entertainment</option>
-    <option value="Transportation">🚗 Transportation</option>
-    <option value="Healthcare">🏥 Healthcare</option>
-    <option value="Education">📚 Education</option>
-    <option value="Groceries">🛒 Groceries</option>
-    <option value="Utilities">⚡ Utilities</option>
-</select>
-
-<select id="timeFilter" onchange="filterByTimeRange()">
-    <option value="">All Time</option>
-    <option value="week">This Week</option>
-    <option value="month">This Month</option>
-    <option value="year">This Year</option>
-</select>
-</div>
-
-<div class="export-buttons">
-    <button onclick="exportToJSON()" title="Export to JSON"><i class="fas fa-file-code"></i> JSON</button>
-    <button onclick="exportToCSV()" title="Export to CSV"><i class="fas fa-file-csv"></i> CSV</button>
-    <button onclick="generateMonthlyReport()" title="Monthly Report"><i class="fas fa-chart-bar"></i> Report</button>
-</div>
-</div>
-
-<div class="search-container">
-<input
-type="text"
-id="searchInput"
-placeholder="Search expenses..."
-onkeyup="searchExpenses()"
-/>
-</div>
-
-<table>
-<thead>
-<tr>
-<th>Amount</th>
-<th>Category</th>
-<th>Date</th>
-<th>Description</th>
-<th>Actions</th>
-</tr>
-</thead>
-
-<tbody id="expenseTable"></tbody>
-
-</table>
-
-</div>
-
-</div>
-
-<div class="activity">
-<h3>Recent Activity</h3>
-<ul id="activityLog"></ul>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<script src="script.js?v=rm20260315b"></script>
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (refreshing) {
+                return;
+            }
+            refreshing = true;
+            globalThis.location.reload();
+        });
+    }
+}
+</script>
 
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 <div id="notification-container"></div>
 
+<button class="ai-button" onclick="toggleAssistant()" aria-label="Open AI finance assistant" type="button">
+
+</button>
+
+<button class="quick-add" onclick="openExpenseModal()" aria-label="Quick add expense" type="button">+</button>
+
+<div id="assistantPanel" class="assistant-panel">
+<h3>Finance Assistant</h3>
+<p id="assistantSuggestion">Try saving 200/day to stay within budget.</p>
+</div>
+
+<div id="expenseModal" class="modal expense-modal" aria-labelledby="expenseModalTitle">
+
+<div class="modal-content expense-modal-content">
+
+<div class="modal-header">
+<div>
+<h2 id="expenseModalTitle">Quick Add Expense</h2>
+<p class="modal-subtitle">Capture a spend in under 10 seconds.</p>
+</div>
+<button type="button" class="close-modal" onclick="closeExpenseModal()" aria-label="Close add expense modal"></button>
+</div>
+
+<div class="modal-body expense-modal-body">
+
+<div class="expense-modal-grid">
+
+<label class="expense-modal-field" for="amount">
+<span>Amount</span>
+<input type="number" id="amount" placeholder="Amount ()">
+</label>
+
+<label class="expense-modal-field" for="category">
+<span>Category</span>
+<select id="category">
+<option value="">Select Category</option>
+<option value="Food"> Food</option>
+<option value="Transport"> Transport</option>
+<option value="Bills"> Bills</option>
+<option value="Shopping"> Shopping</option>
+<option value="Education"> Education</option>
+<option value="Other"> Other</option>
+</select>
+</label>
+
+<label class="expense-modal-field" for="date">
+<span>Date</span>
+<input type="date" id="date">
+</label>
+
+<label class="expense-modal-field" for="paymentMethod">
+<span>Payment Method</span>
+<select id="paymentMethod">
+<option value="UPI">UPI</option>
+<option value="CARD">Card</option>
+<option value="CASH">Cash</option>
+<option value="BANK_TRANSFER">Bank Transfer</option>
+</select>
+</label>
+
+<label class="expense-modal-field expense-modal-field-wide" for="description">
+<span>Description</span>
+<input type="text" id="description" placeholder="Description">
+</label>
+
+<label class="expense-modal-field expense-modal-field-wide" for="tag">
+<span>Tag</span>
+<input type="text" id="tag" placeholder="#Tag">
+</label>
+
+</div>
+
+<div class="expense-modal-footer">
+<p class="expense-modal-note">Tip: add a short tag like #food or #travel for cleaner analytics.</p>
+
+<button onclick="addExpense()" class="save-expense-btn">
+Save Expense
+</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
 </body>
 </html>
+
+

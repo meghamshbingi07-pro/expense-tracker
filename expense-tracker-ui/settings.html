@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="style.css?v=rm20260323m11">
+    <script>(function(){var t=localStorage.getItem('theme')||'dark';if(t==='light')document.documentElement.classList.add('light-mode');else document.documentElement.classList.remove('light-mode');})();</script>
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Expense</h2>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="expenses.html">Expenses</a></li>
+            <li><a href="analytics.html">Analytics</a></li>
+            <li><a href="budgets.html">Budgets</a></li>
+            <li><a href="goals.html">Goals</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li class="active"><a class="active" href="settings.html">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main settings-page">
+        <div class="topbar header settings-page-header">
+            <div>
+                <h1>Account Settings</h1>
+                <p class="subtitle">Manage your profile, study-budget preferences, and app behavior from one place.</p>
+            </div>
+        </div>
+
+        <section class="section settings-profile-section">
+            <h2 class="section-title">Profile</h2>
+            <div class="settings-profile-card">
+                <div class="settings-avatar" id="settingsAvatar">M</div>
+                <div class="settings-profile-copy">
+                    <h3 id="currentUser">-</h3>
+                    <p id="settingsEmail">student@campus.edu</p>
+                    <span id="settingsPlan">Student Budget Mode</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section settings-preferences-section">
+            <h2 class="section-title">Preferences</h2>
+            <div class="settings-grid">
+                <div class="settings-card settings-card-wide">
+                    <div class="settings-card-header">
+                        <div>
+                            <h3>Appearance</h3>
+                            <p>Keep one theme across all pages and customize your study workflow.</p>
+                        </div>
+                    </div>
+                    <div class="settings-actions-row">
+                        <button type="button" id="themeToggle">Toggle Theme</button>
+                    </div>
+                    <label class="settings-toggle-row">
+                        <span>
+                            <strong>Compact dashboard cards</strong>
+                            <small>Keep the dashboard tighter and focused.</small>
+                        </span>
+                        <input id="compactModeToggle" type="checkbox">
+                    </label>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Decide which reminders matter during the semester.</p>
+                        </div>
+                    </div>
+                    <label class="settings-toggle-row">
+                        <span>
+                            <strong>Budget alerts</strong>
+                            <small>Warn when monthly category limits are close.</small>
+                        </span>
+                        <input id="budgetAlertsToggle" type="checkbox">
+                    </label>
+                    <label class="settings-toggle-row">
+                        <span>
+                            <strong>Goal reminders</strong>
+                            <small>Highlight saving milestones and deadlines.</small>
+                        </span>
+                        <input id="goalRemindersToggle" type="checkbox">
+                    </label>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div>
+                            <h3>Study Budget Defaults</h3>
+                            <p>Set the baseline monthly amount you want to stay within.</p>
+                        </div>
+                    </div>
+                    <label class="settings-field">
+                        <span>Monthly budget target</span>
+                        <input id="monthlyBudgetSetting" type="number" min="0" step="100" placeholder="20000">
+                    </label>
+                    <button type="button" id="savePreferencesBtn">Save Preferences</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div>
+                            <h3>API Connection</h3>
+                            <p>Set backend host for mobile app use. Leave empty for default.</p>
+                        </div>
+                    </div>
+                    <label class="settings-field">
+                        <span>Backend host (without port)</span>
+                        <input id="apiHostSetting" type="text" placeholder="10.0.2.2 or 192.168.1.10">
+                    </label>
+                    <button type="button" id="saveApiHostBtn">Save API Host</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section settings-account-section">
+            <h2 class="section-title">Account Actions</h2>
+            <div class="settings-grid settings-actions-grid">
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div>
+                            <h3>Reset Demo Preferences</h3>
+                            <p>Clear saved local preferences and restore the default student setup.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="resetSettingsBtn">Reset Preferences</button>
+                </div>
+                <div class="settings-card settings-danger-card">
+                    <div class="settings-card-header">
+                        <div>
+                            <h3>Sign Out</h3>
+                            <p>Log out of this device and return to the login screen.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+            <p id="settingsStatus" class="settings-status" aria-live="polite"></p>
+        </section>
+    </main>
+</div>
+<script src="theme.js?v=rm20260323m11"></script>
+<script src="auth.js?v=rm20260323m11"></script>
+<script src="settings.js?v=rm20260323m11"></script>
+<button id="emergencyMenuBtn" type="button" style="position:fixed;left:148px;bottom:16px;z-index:2147483648;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,0.65);background:#0f172a;color:#ffff00;border-radius:999px;padding:10px 14px;font-weight:900;font-size:14px;letter-spacing:0.2px;box-shadow:0 10px 24px rgba(2,6,23,0.5);"> Menu</button>
+<script>
+(function () {
+    var btn = document.getElementById("emergencyMenuBtn");
+    if (!btn) { return; }
+    btn.addEventListener("click", function () {
+        document.documentElement.classList.add("mobile-preview");
+        document.body.classList.add("mobile-preview");
+        document.documentElement.dataset.viewportMode = "mobile";
+        document.body.dataset.viewportMode = "mobile";
+        document.body.classList.add("show-mobile-sidebar");
+        localStorage.setItem("viewportMode", "mobile");
+    });
+})();
+</script>
+</body>
+</html>
+
+

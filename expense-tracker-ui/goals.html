@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals</title>
+    <link rel="stylesheet" href="style.css?v=rm20260323m11">
+    <script>(function(){var t=localStorage.getItem('theme')||'dark';if(t==='light')document.documentElement.classList.add('light-mode');else document.documentElement.classList.remove('light-mode');})();</script>
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Expense</h2>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="expenses.html">Expenses</a></li>
+            <li><a href="analytics.html">Analytics</a></li>
+            <li><a href="budgets.html">Budgets</a></li>
+            <li class="active"><a class="active" href="goals.html">Goals</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main goals-page">
+        <div class="topbar header goals-page-header">
+            <div>
+                <h1>Financial Goals</h1>
+                <p class="subtitle">Plan bigger student milestones, track progress, and catch deadlines before they become stressful.</p>
+            </div>
+        </div>
+
+        <section class="section goals-summary-section">
+            <h2 class="section-title">Goal Snapshot</h2>
+            <div class="goal-summary-grid">
+                <div class="dashboard-card goal-stat-card">
+                    <h3>Active Goals</h3>
+                    <p id="activeGoalsCount">0</p>
+                </div>
+                <div class="dashboard-card goal-stat-card">
+                    <h3>Total Saved</h3>
+                    <p id="totalGoalsSaved">0</p>
+                </div>
+                <div class="dashboard-card goal-stat-card">
+                    <h3>Nearest Deadline</h3>
+                    <p id="nearestGoalDeadline">-</p>
+                </div>
+                <div class="dashboard-card goal-stat-card">
+                    <h3>Completed Goals</h3>
+                    <p id="completedGoalsCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section goals-form-section">
+            <h2 class="section-title">Create Or Update Goal</h2>
+            <div class="settings-card goal-form-card">
+                <div class="settings-card-header">
+                    <div>
+                        <h3 id="goalFormTitle">Add A New Goal</h3>
+                        <p>Set a clear target, decide how much you already saved, and keep the deadline realistic.</p>
+                    </div>
+                </div>
+                <div class="header-controls goal-form-grid">
+                    <input id="goalName" type="text" placeholder="Goal name">
+                    <input id="goalTarget" type="number" placeholder="Target amount">
+                    <input id="goalSaved" type="number" placeholder="Already saved">
+                    <input id="goalDeadline" type="date">
+                </div>
+                <div class="settings-actions-row">
+                    <button type="button" id="goalSubmitBtn">Create Goal</button>
+                    <button type="button" id="goalCancelBtn" class="ghost-btn">Cancel Edit</button>
+                </div>
+                <p id="goalStatusMessage" class="settings-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="section goals-list-section">
+            <h2 class="section-title">Your Goals</h2>
+            <div id="goalCards" class="goal-grid"></div>
+        </section>
+    </main>
+</div>
+<script src="theme.js?v=rm20260323m11"></script>
+<script src="auth.js?v=rm20260323m11"></script>
+<script type="module" src="goals.js?v=rm20260323m11"></script>
+<button id="emergencyMenuBtn" type="button" style="position:fixed;left:148px;bottom:16px;z-index:2147483648;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,0.65);background:#0f172a;color:#ffff00;border-radius:999px;padding:10px 14px;font-weight:900;font-size:14px;letter-spacing:0.2px;box-shadow:0 10px 24px rgba(2,6,23,0.5);"> Menu</button>
+<script>
+(function () {
+    var btn = document.getElementById("emergencyMenuBtn");
+    if (!btn) { return; }
+    btn.addEventListener("click", function () {
+        document.documentElement.classList.add("mobile-preview");
+        document.body.classList.add("mobile-preview");
+        document.documentElement.dataset.viewportMode = "mobile";
+        document.body.dataset.viewportMode = "mobile";
+        document.body.classList.add("show-mobile-sidebar");
+        localStorage.setItem("viewportMode", "mobile");
+    });
+})();
+</script>
+</body>
+</html>
+
+

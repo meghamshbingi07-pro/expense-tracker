@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+    <link rel="stylesheet" href="style.css?v=rm20260323m11">
+    <script>(function(){var t=localStorage.getItem('theme')||'dark';if(t==='light')document.documentElement.classList.add('light-mode');else document.documentElement.classList.remove('light-mode');})();</script>
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Expense</h2>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="expenses.html">Expenses</a></li>
+            <li><a href="analytics.html">Analytics</a></li>
+            <li><a href="budgets.html">Budgets</a></li>
+            <li><a href="goals.html">Goals</a></li>
+            <li class="active"><a class="active" href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main reports-page">
+        <div class="topbar header reports-page-header">
+            <div>
+                <h1>Financial Reports</h1>
+                <p class="subtitle">Review this month&apos;s spending, savings, and category breakdown in one place.</p>
+            </div>
+            <button type="button" id="refreshReportBtn">Refresh Report</button>
+        </div>
+
+        <section class="section report-overview-section">
+            <h2 class="section-title">Monthly Snapshot</h2>
+            <div class="report-summary-grid">
+                <div class="dashboard-card report-summary-card">
+                    <h3>Report Month</h3>
+                    <p id="reportMonth">-</p>
+                </div>
+                <div class="dashboard-card report-summary-card">
+                    <h3>Total Expense</h3>
+                    <p id="reportExpense">0</p>
+                </div>
+                <div class="dashboard-card report-summary-card">
+                    <h3>Total Income</h3>
+                    <p id="reportIncome">0</p>
+                </div>
+                <div class="dashboard-card report-summary-card">
+                    <h3>Savings</h3>
+                    <p id="reportSavings">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section report-insights-section">
+            <h2 class="section-title">Highlights</h2>
+            <div class="report-highlights-grid">
+                <div class="report-highlight-card">
+                    <h3>Top Spending Category</h3>
+                    <p id="reportTopCategory" class="report-highlight-value">-</p>
+                    <span class="report-highlight-note">Largest spending bucket for the selected month.</span>
+                </div>
+                <div class="report-highlight-card">
+                    <h3>Report Insight</h3>
+                    <p id="reportInsight" class="report-highlight-copy">Loading report insights...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section report-breakdown-section">
+            <h2 class="section-title">Category Breakdown</h2>
+            <div class="table-box report-table-box">
+                <table class="expense-table report-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Share</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="theme.js?v=rm20260323m11"></script>
+<script src="auth.js?v=rm20260323m11"></script>
+<script type="module" src="reports.js?v=rm20260323m11"></script>
+<button id="emergencyMenuBtn" type="button" style="position:fixed;left:148px;bottom:16px;z-index:2147483648;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,0.65);background:#0f172a;color:#ffff00;border-radius:999px;padding:10px 14px;font-weight:900;font-size:14px;letter-spacing:0.2px;box-shadow:0 10px 24px rgba(2,6,23,0.5);"> Menu</button>
+<script>
+(function () {
+    var btn = document.getElementById("emergencyMenuBtn");
+    if (!btn) { return; }
+    btn.addEventListener("click", function () {
+        document.documentElement.classList.add("mobile-preview");
+        document.body.classList.add("mobile-preview");
+        document.documentElement.dataset.viewportMode = "mobile";
+        document.body.dataset.viewportMode = "mobile";
+        document.body.classList.add("show-mobile-sidebar");
+        localStorage.setItem("viewportMode", "mobile");
+    });
+})();
+</script>
+</body>
+</html>
+
+

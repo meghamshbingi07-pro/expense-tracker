@@ -1,0 +1,9 @@
+{
+  "appId": "com.expensetracker.mobile",
+  "appName": "Expense Tracker",
+  "webDir": "../expense-tracker-ui",
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}

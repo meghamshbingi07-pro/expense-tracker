@@ -1,0 +1,582 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-night: #04131f;
+            --bg-ink: #072234;
+            --panel-1: #0c2435;
+            --panel-2: #0f334a;
+            --line-soft: rgba(143, 196, 228, 0.25);
+            --text-main: #eff8ff;
+            --text-muted: #abd1e8;
+            --brand-a: #29c7c9;
+            --brand-b: #f3a647;
+            --danger: #ff8d7d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            font-family: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(1300px 700px at -10% -20%, rgba(41, 199, 201, 0.22), transparent 60%),
+                radial-gradient(700px 380px at 90% 115%, rgba(243, 166, 71, 0.2), transparent 65%),
+                linear-gradient(130deg, var(--bg-night), var(--bg-ink));
+        }
+
+        .auth-shell {
+            width: min(1080px, 100%);
+            min-height: min(720px, 95vh);
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid var(--line-soft);
+            background: rgba(9, 28, 43, 0.72);
+            box-shadow: 0 34px 70px rgba(0, 0, 0, 0.46);
+            animation: panelIn 420ms ease-out;
+        }
+
+        @keyframes panelIn {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .brand-side {
+            position: relative;
+            padding: 40px 36px;
+            background:
+                radial-gradient(420px 240px at 8% 5%, rgba(41, 199, 201, 0.21), transparent 72%),
+                radial-gradient(420px 240px at 92% 100%, rgba(243, 166, 71, 0.24), transparent 72%),
+                linear-gradient(170deg, rgba(12, 36, 53, 0.92), rgba(7, 28, 42, 0.95));
+            border-right: 1px solid var(--line-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            margin: 0;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #8ec5e5;
+        }
+
+        .brand-side h1 {
+            margin: 10px 0 10px;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.06;
+            font-size: clamp(34px, 4.8vw, 56px);
+            max-width: 8.2ch;
+        }
+
+        .brand-side p {
+            margin: 0;
+            max-width: 38ch;
+            color: var(--text-muted);
+            line-height: 1.52;
+            font-size: 14px;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .chip {
+            border: 1px solid rgba(158, 214, 244, 0.35);
+            background: rgba(9, 28, 43, 0.65);
+            color: #d8edfa;
+            padding: 8px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .kpi {
+            border: 1px solid rgba(143, 196, 228, 0.28);
+            border-radius: 12px;
+            background: rgba(7, 26, 39, 0.62);
+            padding: 10px;
+        }
+
+        .kpi strong {
+            display: block;
+            color: #ffffff;
+            font-size: 17px;
+            margin-bottom: 3px;
+        }
+
+        .kpi span {
+            color: #aad3ea;
+            font-size: 11px;
+        }
+
+        .form-side {
+            padding: 40px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(13, 45, 65, 0.58), rgba(9, 30, 43, 0.74));
+        }
+
+        .form-card {
+            width: min(430px, 100%);
+        }
+
+        .form-card h2 {
+            margin: 0 0 8px;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 34px;
+            line-height: 1.08;
+        }
+
+        .subcopy {
+            margin: 0 0 18px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            font-size: 12px;
+            letter-spacing: 0.2px;
+            color: #bedced;
+        }
+
+        input {
+            width: 100%;
+            margin: 0;
+            border: 1px solid rgba(133, 189, 222, 0.28);
+            background: rgba(7, 29, 43, 0.72);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 15px;
+            transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: rgba(41, 199, 201, 0.85);
+            background: rgba(5, 26, 38, 0.92);
+            transform: translateY(-1px);
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            background: linear-gradient(95deg, var(--brand-a), #7cd4ff 60%, #a5e6f0);
+            color: #042435;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 140ms ease, box-shadow 140ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(41, 199, 201, 0.24);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .bottom-links {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .bottom-links p {
+            margin: 0;
+            font-size: 13px;
+            color: #b7d8ec;
+        }
+
+        a {
+            color: #ffe0ac;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 224, 172, 0.58);
+        }
+
+        a:hover {
+            color: #ffd08a;
+            border-bottom-color: rgba(255, 208, 138, 0.8);
+        }
+
+        .note {
+            font-size: 12px;
+            color: #97c8e3;
+            margin-top: 14px;
+            line-height: 1.45;
+        }
+
+        .link-btn {
+            margin-top: 0;
+            background: transparent;
+            border: none;
+            color: #a9d9f1;
+            padding: 0;
+            font-size: 13px;
+            text-decoration: underline;
+            cursor: pointer;
+            width: auto;
+            box-shadow: none;
+        }
+
+        .link-btn:hover {
+            transform: none;
+            color: #d4ebf8;
+            box-shadow: none;
+        }
+
+        .forgot-modal {
+            border: none;
+            padding: 0;
+            background: transparent;
+            max-width: none;
+            max-height: none;
+            width: 100%;
+            height: 100%;
+            place-items: center;
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+        }
+
+        .forgot-modal::backdrop {
+            background: rgba(2, 6, 23, 0.78);
+        }
+
+        .forgot-modal.open {
+            display: grid;
+        }
+
+        .forgot-dialog {
+            width: min(92vw, 420px);
+            border-radius: 18px;
+            border: 1px solid rgba(143, 196, 228, 0.35);
+            background: linear-gradient(180deg, rgba(11, 39, 58, 0.98), rgba(8, 28, 43, 0.98));
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.56);
+            padding: 18px;
+            transform: translateY(12px) scale(0.98);
+            opacity: 0;
+            animation: forgotIn 210ms ease-out forwards;
+        }
+
+        @keyframes forgotIn {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .forgot-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .forgot-head h2 {
+            margin: 0;
+            font-size: 24px;
+            font-family: 'Fraunces', Georgia, serif;
+            color: #f2fbff;
+        }
+
+        .forgot-close {
+            width: auto;
+            border: 1px solid rgba(143, 196, 228, 0.4);
+            background: rgba(7, 29, 43, 0.8);
+            color: #cae6f5;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        .forgot-close:hover {
+            transform: none;
+            box-shadow: none;
+            background: rgba(9, 35, 50, 0.95);
+        }
+
+        .forgot-dialog p {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            color: #b8ddf2;
+            line-height: 1.5;
+        }
+
+        .forgot-message {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #f9c47e;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 940px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-side {
+                border-right: none;
+                border-bottom: 1px solid var(--line-soft);
+                padding: 26px 22px;
+            }
+
+            .brand-side h1 {
+                font-size: clamp(28px, 9vw, 42px);
+                max-width: 100%;
+            }
+
+            .kpi-row {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .form-side {
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            body {
+                padding: 10px;
+            }
+
+            .auth-shell {
+                min-height: auto;
+                border-radius: 18px;
+            }
+
+            .kpi-row {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-links {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="auth-shell">
+    <section class="brand-side">
+        <div>
+            <p class="eyebrow">Smart Money Studio</p>
+            <h1>Track every rupee with confidence.</h1>
+            <p>Welcome back. Sign in to continue your budgets, goals, and monthly trend views in one secure place.</p>
+            <div class="chip-row">
+                <span class="chip">Live expense flow</span>
+                <span class="chip">Goal tracking</span>
+                <span class="chip">Student friendly insights</span>
+            </div>
+        </div>
+        <div class="kpi-row">
+            <div class="kpi"><strong>24h</strong><span>Token session window</span></div>
+            <div class="kpi"><strong>401</strong><span>Invalid token safety</span></div>
+            <div class="kpi"><strong>1 tap</strong><span>Quick dashboard access</span></div>
+        </div>
+    </section>
+
+    <section class="form-side">
+        <div class="form-card">
+            <h2>Sign In</h2>
+            <p class="subcopy">Use your existing account credentials. Email is case-insensitive, so old accounts keep working.</p>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <button type="submit">Login To Dashboard</button>
+            </form>
+
+            <div class="bottom-links">
+                <p>Create account? <a href="signup.html">Sign up</a></p>
+                <button type="button" class="link-btn" id="forgotToggleBtn">Forgot password?</button>
+            </div>
+
+            <p class="note">Secure authentication is active via Spring Security and JWT tokens.</p>
+        </div>
+    </section>
+</div>
+
+<dialog class="forgot-modal" id="forgotModal" aria-labelledby="forgotTitle">
+    <div class="forgot-dialog">
+        <div class="forgot-head">
+            <h2 id="forgotTitle">Forgot Password</h2>
+            <button type="button" class="forgot-close" id="forgotCloseBtn" aria-label="Close">Close</button>
+        </div>
+        <p>Password reset is coming soon. Enter your email so you can quickly return to login once reset support is enabled.</p>
+        <input id="forgotEmail" type="email" placeholder="Enter your account email">
+        <button type="button" id="forgotSubmitBtn">Continue</button>
+        <div class="forgot-message" id="forgotMessage" aria-live="polite"></div>
+    </div>
+</dialog>
+
+<script src="auth.js?v=rm20260323m11"></script>
+<script>
+const AUTH_API_BASE = globalThis.expenseAuth?.authBase ? globalThis.expenseAuth.authBase() : `http://${globalThis.location.hostname || 'localhost'}:8080/api/auth`;
+
+if (globalThis.expenseAuth?.redirectIfAuthenticated) {
+    globalThis.expenseAuth.redirectIfAuthenticated();
+} else if (localStorage.getItem('expenseTrackerToken')) {
+    globalThis.location.href = 'index.html';
+}
+
+function login() {
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+        alert('Enter email and password');
+        return;
+    }
+
+    fetch(`${AUTH_API_BASE}/login`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email, password})
+    })
+        .then(async (res) => {
+            if (!res.ok) {
+                throw new Error(await res.text());
+            }
+            return res.json();
+        })
+        .then((data) => {
+            localStorage.setItem('expenseTrackerToken', data.token);
+            localStorage.setItem('expenseTrackerUser', data.name || email);
+            localStorage.setItem('expenseTrackerLastEmail', email);
+            globalThis.location.href = 'index.html';
+        })
+        .catch((err) => {
+            alert(err.message || 'Login failed. Please check your email/password and try again.');
+        });
+}
+
+const lastEmail = localStorage.getItem('expenseTrackerLastEmail');
+if (lastEmail) {
+    document.getElementById('email').value = lastEmail;
+}
+
+function toggleForgotBox() {
+    const forgotModal = document.getElementById('forgotModal');
+    if (!forgotModal) {
+        return;
+    }
+
+    const shouldOpen = !forgotModal.open;
+    if (shouldOpen) {
+        forgotModal.classList.add('open');
+        if (typeof forgotModal.showModal === 'function') {
+            forgotModal.showModal();
+        }
+        document.getElementById('forgotMessage').innerText = '';
+        document.getElementById('forgotEmail').focus();
+    } else {
+        forgotModal.classList.remove('open');
+        if (typeof forgotModal.close === 'function') {
+            forgotModal.close();
+        }
+    }
+}
+
+function handleForgotPlaceholder() {
+    const forgotEmailInput = document.getElementById('forgotEmail');
+    const forgotMessage = document.getElementById('forgotMessage');
+    if (!forgotEmailInput || !forgotMessage) {
+        return;
+    }
+
+    const email = forgotEmailInput.value.trim().toLowerCase();
+    if (!email) {
+        forgotMessage.innerText = 'Please enter your email address.';
+        return;
+    }
+
+    localStorage.setItem('expenseTrackerLastEmail', email);
+    document.getElementById('email').value = email;
+    forgotMessage.innerText = 'No reset endpoint is enabled yet. Your email is prefilled above, please login with your existing password.';
+}
+
+document.getElementById('forgotToggleBtn')?.addEventListener('click', toggleForgotBox);
+document.getElementById('forgotCloseBtn')?.addEventListener('click', toggleForgotBox);
+document.getElementById('forgotSubmitBtn')?.addEventListener('click', handleForgotPlaceholder);
+
+document.getElementById('forgotModal')?.addEventListener('click', (event) => {
+    if (event.target?.id === 'forgotModal') {
+        toggleForgotBox();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.getElementById('forgotModal')?.open) {
+        toggleForgotBox();
+    }
+});
+
+document.getElementById('loginForm')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    login();
+});
+</script>
+</body>
+</html>
+
+

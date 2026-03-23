@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets</title>
+    <link rel="stylesheet" href="style.css?v=rm20260323m11">
+    <script>(function(){var t=localStorage.getItem('theme')||'dark';if(t==='light')document.documentElement.classList.add('light-mode');else document.documentElement.classList.remove('light-mode');})();</script>
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Expense</h2>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="expenses.html">Expenses</a></li>
+            <li><a href="analytics.html">Analytics</a></li>
+            <li class="active"><a class="active" href="budgets.html">Budgets</a></li>
+            <li><a href="goals.html">Goals</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main budgets-page">
+        <div class="topbar header budgets-page-header">
+            <div>
+                <h1>Budget Planning</h1>
+                <p class="subtitle">Set category limits, compare them with actual expenses, and catch overspending early.</p>
+            </div>
+        </div>
+
+        <section class="section budgets-summary-section">
+            <h2 class="section-title">Monthly Snapshot</h2>
+            <div class="budget-summary-grid">
+                <div class="dashboard-card budget-stat-card">
+                    <h3>Total Planned</h3>
+                    <p id="budgetPlannedTotal">0</p>
+                </div>
+                <div class="dashboard-card budget-stat-card">
+                    <h3>Actual Spent</h3>
+                    <p id="budgetSpentTotal">0</p>
+                </div>
+                <div class="dashboard-card budget-stat-card">
+                    <h3>Remaining Buffer</h3>
+                    <p id="budgetRemainingBuffer">0</p>
+                </div>
+                <div class="dashboard-card budget-stat-card">
+                    <h3>Over Budget</h3>
+                    <p id="budgetOverLimitCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section budgets-form-section">
+            <h2 class="section-title">Create Or Update Budget</h2>
+            <div class="settings-card budget-form-card">
+                <div class="settings-card-header">
+                    <div>
+                        <h3 id="budgetFormTitle">Plan A Category Budget</h3>
+                        <p>Use realistic student categories and set limits you can actually hold through the month.</p>
+                    </div>
+                </div>
+                <div class="header-controls budget-form-grid">
+                    <input id="budgetCategory" type="text" placeholder="Category">
+                    <input id="budgetLimit" type="number" placeholder="Limit Amount">
+                    <input id="budgetMonth" type="month">
+                </div>
+                <div class="settings-actions-row">
+                    <button type="button" id="budgetSubmitBtn">Save Budget</button>
+                    <button type="button" id="budgetCancelBtn" class="ghost-btn">Cancel Edit</button>
+                </div>
+                <p id="budgetStatusMessage" class="settings-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="section budgets-list-section">
+            <div class="section-heading-row">
+                <div>
+                    <h2 class="section-title">Budget Planner</h2>
+                    <p id="budgetInsight" class="section-note">Loading budget insight...</p>
+                </div>
+                <label class="settings-field budget-filter-field">
+                    <span>View month</span>
+                    <input id="budgetViewMonth" type="month">
+                </label>
+            </div>
+            <div class="table-box budget-table-box">
+                <table class="expense-table budget-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Month</th>
+                            <th>Limit</th>
+                            <th>Spent</th>
+                            <th>Remaining</th>
+                            <th>Usage</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="budgetRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="theme.js?v=rm20260323m11"></script>
+<script src="auth.js?v=rm20260323m11"></script>
+<script type="module" src="budget.js?v=rm20260323m11"></script>
+<button id="emergencyMenuBtn" type="button" style="position:fixed;left:148px;bottom:16px;z-index:2147483648;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,0.65);background:#0f172a;color:#ffff00;border-radius:999px;padding:10px 14px;font-weight:900;font-size:14px;letter-spacing:0.2px;box-shadow:0 10px 24px rgba(2,6,23,0.5);"> Menu</button>
+<script>
+(function () {
+    var btn = document.getElementById("emergencyMenuBtn");
+    if (!btn) { return; }
+    btn.addEventListener("click", function () {
+        document.documentElement.classList.add("mobile-preview");
+        document.body.classList.add("mobile-preview");
+        document.documentElement.dataset.viewportMode = "mobile";
+        document.body.dataset.viewportMode = "mobile";
+        document.body.classList.add("show-mobile-sidebar");
+        localStorage.setItem("viewportMode", "mobile");
+    });
+})();
+</script>
+</body>
+</html>
+
+
